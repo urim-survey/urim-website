@@ -1,6 +1,6 @@
+import type { Metadata } from "next";
 import HeroSection from "../components/HeroSection";
 import ServiceCard from "../components/ServiceCard";
-import BlogCard from "../components/BlogCard";
 import Button from "../components/Button";
 import { FadeInSection, FadeInGrid, FadeInItem } from "../components/FadeInSection";
 
@@ -25,11 +25,10 @@ const featuredServices = [
   },
 ];
 
-const recentPosts = [
-  { slug: "post-1", title: "블로그 글 샘플 1", date: "2026-06-01", imageSrc: "/images/blog-post-1.jpg" },
-  { slug: "post-2", title: "블로그 글 샘플 2", date: "2026-05-20", imageSrc: "/images/blog-post-2.jpg" },
-  { slug: "post-3", title: "블로그 글 샘플 3", date: "2026-04-15", imageSrc: "/images/blog-post-3.jpg" },
-];
+export const metadata: Metadata = {
+  title: { absolute: "횡성 측량사무소 횡성우림측량 | 토지측량·인허가 전문" },
+  alternates: { canonical: "/" },
+};
 
 export default function Home() {
   return (
@@ -59,22 +58,6 @@ export default function Home() {
             {featuredServices.map((s) => (
               <FadeInItem key={s.title}>
                 <ServiceCard {...s} />
-              </FadeInItem>
-            ))}
-          </FadeInGrid>
-        </div>
-      </section>
-
-      <section className="py-20 bg-bg-soft">
-        <div className="container">
-          <FadeInSection>
-            <div className="eng-label">RECENT NEWS</div>
-            <h2 className="text-2xl md:text-3xl font-bold mt-3 mb-10 text-ink">최근 소식</h2>
-          </FadeInSection>
-          <FadeInGrid className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {recentPosts.map((p) => (
-              <FadeInItem key={p.slug}>
-                <BlogCard {...p} />
               </FadeInItem>
             ))}
           </FadeInGrid>

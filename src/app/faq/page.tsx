@@ -17,6 +17,20 @@ const faqs = [
 export default function FAQPage() {
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqs.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
+          }),
+        }}
+      />
       <HeroSection engLabel="FAQ" title="자주 묻는 질문" imageSrc="/images/hero-main.jpg" imageAlt="FAQ" />
 
       <section className="py-20">

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "../lib/posts";
 import { SITE_URL } from "../lib/site";
+import { CATEGORIES } from "../lib/categories";
 
 const staticPaths = ["", "about", "services", "guide", "blog", "faq", "contact"];
 
@@ -15,5 +16,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(post.createdAt),
   }));
 
-  return [...staticEntries, ...postEntries];
+  const categoryEntries = CATEGORIES.map((c) => ({
+    url: `${SITE_URL}/blog/category/${c.id}`,
+    lastModified: new Date(),
+  }));
+
+  return [...staticEntries, ...categoryEntries, ...postEntries];
 }

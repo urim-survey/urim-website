@@ -5,7 +5,7 @@ import { FadeInSection } from "../../components/FadeInSection";
 export const metadata: Metadata = {
   title: "문의상담",
   description:
-    "횡성우림측량 전화·카카오톡 상담 안내. 033-345-1253, 평일 09:00~19:00.",
+    "횡성우림측량 전화·카카오톡 상담 안내. 033-345-1253, 평일 09:00~19:00, 토요일 09:00~13:00.",
 };
 
 // 카카오톡 채널 만들어지면 실제 채널 URL(https://pf.kakao.com/_xxxxx)로 교체
@@ -44,7 +44,7 @@ export default function ContactPage() {
             </div>
 
             <div className="mt-6 text-sm text-secondary">
-              평일 09:00 - 19:00 (주말·공휴일 휴무)
+              평일 09:00 - 19:00 · 토요일 09:00 - 13:00 (일요일·공휴일 휴무)
             </div>
           </FadeInSection>
 
